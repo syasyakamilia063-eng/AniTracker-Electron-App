@@ -1,0 +1,441 @@
+<!-- index.html --> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🌸 AniTracker — My Cozy Watchlist</title>
+  <style>
+    /* General Styling */
+    body {
+      font-family: "Comic Sans MS", "Quicksand", sans-serif;
+      background: url("images/b.jpg") repeat #ffeef9;
+      color: #5b3256;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body.dark-mode {
+      background: url("images/dbg.jpeg") repeat #1a1a1a;
+      color: #f3e6f9;
+    }
+
+    body.dark-mode button {
+       background: linear-gradient(#555, #777);
+       color: #fff;
+    }
+
+    /* Readability in Dark Mode */
+    body.dark-mode main {
+    background: rgba(40, 40, 45, 0.9);
+    border-color: #444;
+    color: #f0e6f7;
+    }
+
+    body.dark-mode .card {
+    background: #2c2c38;
+    border-color: #555;
+    color: #f8f8fa;
+    }
+
+    body.dark-mode .card a {
+    color: #ffd1f7;
+    }
+
+    body.dark-mode .card a:hover {
+    color: #ff8ad1;
+    }
+
+    body.dark-mode .meta {
+    color: #c9b9d8;
+    }
+
+    body.dark-mode .badge {
+    background: #3b2b3e;
+    color: #f8c8f4;
+    }
+
+    body.dark-mode button {
+    background: linear-gradient(#444, #666);
+    border-color: #777;
+    color: #fdfdfd;
+    box-shadow: 2px 2px 0 #222;
+    }
+
+    body.dark-mode input[type="text"],
+    body.dark-mode textarea {
+    background: #3b3b47;
+    border-color: #666;
+    color: #fff;
+    }
+
+    /* Dark Mode for Edit Modal */
+    body.dark-mode #editModal .modal-content {
+    background: #2f2b35;
+    border: 2px solid #d9a3c9;
+    color: #f9e8f5;
+    }
+
+    body.dark-mode #editModal h3,
+    body.dark-mode #editModal label {
+    color: #f9e8f5;
+    }
+
+    body.dark-mode #editModal input,
+    body.dark-mode #editModal textarea {
+    background: #403b46;
+    border: 2px solid #d9a3c9;
+    color: #fff;
+    }
+
+    body.dark-mode #editModal button {
+    background: linear-gradient(#f5b4d9, #e493c0);
+    border: 2px solid #d9a3c9;
+    color: #2f2b35;
+    }
+
+    body.dark-mode #editModal button.secondary {
+    background: linear-gradient(#c8ecf7, #8ecae6);
+    border: 2px solid #89c2d9;
+    color: #2f2b35;
+    }
+
+    /* Buttons in Dark Mode */
+    body.dark-mode button.edit,
+    body.dark-mode button.remove,
+    body.dark-mode button.toggle {
+    background: linear-gradient(#fdd3e5, #fba0c8);
+    border: 2px solid #e4aac5;
+    box-shadow: 2px 2px 0 #f5c4d9;
+    color: #6b335a;
+    }
+
+    body.dark-mode button.edit.secondary {
+    background: linear-gradient(#c8ecf7, #8ecae6);
+    border: 2px solid #89c2d9;
+    box-shadow: 2px 2px 0 #a7d6ea;
+    color: #5b3256;
+    }
+
+    body.dark-mode button.remove.danger {
+    background: linear-gradient(#ffbaba, #ff7b7b);
+    border: 2px solid #e68181;
+    box-shadow: 2px 2px 0 #f5b4b4;
+    color: #5b3256;
+    }
+
+
+
+    /* Header Banner */
+    header {
+      background: url("images/banner3.png") center/contain no-repeat;
+      width: 90%;
+      height: 300px;
+      margin: 20px auto;
+      border: 5px solid #f7d8e4;
+      border-radius: 20px;
+      box-shadow: 4px 4px 0 #f2d0e0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 10px;
+      background-color: #fff8fb;
+    }
+
+    header h1 {
+      background: rgba(255, 240, 248, 0.7);
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 2px dashed #f4b3d0;
+      font-size: 22px;
+      color: #6a2b59;
+      display: inline-block;
+    }
+
+    /* Buttons */
+    button {
+      background: linear-gradient(#fdd3e5, #fba0c8);
+      border: 2px solid #e4aac5;
+      box-shadow: 2px 2px 0 #f5c4d9;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      color: #6b335a;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(#ffe5f1, #fabbd9);
+      box-shadow: 0 0 10px #f8bddd, 2px 2px 0 #f2a4c6;
+    }
+
+    button img {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+      object-fit: contain;
+    }
+
+    button.secondary {
+      background: linear-gradient(#c8ecf7, #8ecae6);
+      border: 2px solid #89c2d9;
+      box-shadow: 2px 2px 0 #a7d6ea;
+    }
+
+    button.danger {
+      background: linear-gradient(#ffbaba, #ff7b7b);
+      border: 2px solid #e68181;
+      box-shadow: 2px 2px 0 #f5b4b4;
+    }
+
+    /* Input Fields */
+    input[type="text"], textarea {
+      background: #fffefc;
+      border: 2px solid #f3cde5;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 4px;
+      font-size: 14px;
+      color: #5b3256;
+      width: 220px;
+    }
+
+    /* Main Container */
+    main {
+      background: rgba(255, 255, 255, 0.85);
+      border: 3px solid #f2c9df;
+      border-radius: 16px;
+      margin: 20px auto;
+      width: 90%;
+      padding: 14px;
+      box-shadow: 4px 4px 0 #f2d0e0;
+    }
+
+    /* Section Titles */
+    h2 {
+      background: url("images/h7.jpg") center/cover no-repeat;
+      color: #6a2b59;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 12px;
+      padding: 10px 0;
+      margin: 30px 0 15px;
+      width: 100%;
+      border: 2px solid #f7d8e4;
+      box-shadow: 2px 2px 0 #f2d0e0;
+    }
+
+    /* Cards */
+    .card {
+      background: #fffdfd;
+      border: 2px solid #e4cde3;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #f2d0e0;
+      padding: 12px;
+      margin: 14px;
+      width: 280px;
+      display: inline-block;
+      text-align: left;
+      vertical-align: top;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px #f5c4d9;
+    }
+
+    .card img.poster {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+
+    .meta { font-size: 12px; color: #835d78; margin-bottom: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      background: #fde6f3;
+      color: #a84282;
+      margin-bottom: 6px;
+    }
+
+    .watch-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      margin: 4px 0;
+    }
+
+    .card a {
+      text-decoration: none;
+      color: #a84282;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      color: #d95ca0;
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    #editModal {
+      display:none;
+      position:fixed;
+      top:0; left:0; right:0; bottom:0;
+      background:rgba(0,0,0,0.4);
+      align-items:center;
+      justify-content:center;
+      z-index:10;
+    }
+
+    #editModal .modal-content {
+      background:#fff8fc;
+      border:2px solid #f2cce1;
+      border-radius:10px;
+      width:280px;
+      padding:14px;
+      text-align:left;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Toast Message */
+    #statusMsg {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f4b3d0;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 0 #e9a2c3;
+      opacity: 0;
+      transition: opacity .3s;
+      z-index: 20;
+    }
+
+    #statusMsg.show { opacity: 1; }
+
+    /* Watchlist Layout */
+    #watchlist { text-align: center; }
+
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      background-color: #f7d8e4;
+      border: 2px solid #f4b3d0;
+      padding: 10px;
+      margin: 0 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .tabs button:hover {
+      background-color: #f8e3f1;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    #searchScreen {
+      display: block;
+    }
+    
+
+  </style>
+</head>
+<body>
+  <header></header>
+
+  <div class="tabs">
+    <button id="searchTab">Search</button>
+    <button id="watchlistTab">Watchlist</button>
+    <button id="manualAddTab">Manual Add</button>
+    <button id="themeToggle">Dark Mode</button>
+  </div>
+
+  <main>
+    <div id="searchScreen" class="screen">
+      <div class="row" style="margin-bottom: 14px;">
+        <input id="animeSearch" type="text" placeholder="Search anime name..." />
+        <button id="fetchDataBtn"><img src="images/search-icon.png" alt=""> Search</button>
+      </div>
+      <div id="animeData"></div>
+    </div>
+
+    <div id="watchlistScreen" class="screen">
+      <h2>My Watchlist</h2>
+      <section id="watchlist" aria-live="polite"></section>
+    </div>
+
+    <div id="manualAddScreen" class="screen">
+      <h2>Manual Add</h2>
+      <div id="manualAdd" class="card">
+        <label>Title</label>
+        <input id="manualTitle" type="text" placeholder="Anime title..." />
+        <label>Image URL (optional)</label>
+        <input id="manualImage" type="text" placeholder="https://..." />
+        <label>Notes / Review</label>
+        <textarea id="manualNote" rows="3" placeholder="Write your notes..."></textarea>
+        <div style="text-align:right;">
+          <button id="manualAddBtn">+ Add to Watchlist</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Modal -->
+<div id="editModal">
+  <div class="modal-content">
+    <h3>Edit Anime</h3>
+
+    <label>Title:</label>
+    <input type="text" id="editTitle">
+
+    <label>Episodes Watched:</label>
+    <input type="number" id="editEpisodes" placeholder="e.g. 12"><br>
+    
+    <label>Chapters Read:</label>
+    <input type="number" id="editChapters" placeholder="e.g. 45"><br>
+
+    <label>Review:</label>
+    <textarea id="editReview" rows="3" placeholder="Your personal thoughts..."></textarea>
+
+    <label>Image URL:</label>
+    <input type="text" id="editImage">
+
+    <div style="text-align:right; margin-top: 10px;">
+      <button id="saveEditBtn">Save</button>
+      <button id="cancelEditBtn" class="secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+  <div id="statusMsg" role="status"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
